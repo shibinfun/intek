@@ -53,23 +53,23 @@
       <div class="grid grid-cols-3 gap-4">
         <% 
           features = case @sku.category.category_kind
-                    when 'c'
+                    when 'a' # Video Processor
                       [
-                        { title: "优质不锈钢", subtitle: "Premium SS", icon: "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" },
-                        { title: "易于清洁", subtitle: "Easy Clean", icon: "M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" },
-                        { title: "重型结构", subtitle: "Heavy Duty", icon: "M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0zM13 11V7a1 1 0 011-1h6l2 2v5a1 1 0 01-1 1H3a1 1 0 01-1-1V7a1 1 0 011-1h6" }
+                        { title: "4K Support", subtitle: "Ultra HD", icon: "M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" },
+                        { title: "Seamless Switch", subtitle: "Pro Switch", icon: "M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" },
+                        { title: "Multi-window", subtitle: "PIP/PBP", icon: "M4 5a1 1 0 011-1h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM8 8h8v8H8V8z" }
                       ]
-                    when 'b'
+                    when 'b' # Control Card
                       [
-                        { title: "高效燃烧", subtitle: "High Heat", icon: "M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.99 7.99 0 0120 13a7.99 7.99 0 01-2.343 5.657z" },
-                        { title: "精确控制", subtitle: "Pro Control", icon: "M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" },
-                        { title: "工业品质", subtitle: "Heavy Duty", icon: "M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.673.224a2 2 0 01-1.547 0l-.673-.224a6 6 0 00-3.86-.517l-2.387.477a2 2 0 00-1.022.547l-1.16 1.16a2 2 0 000 2.828l1.16 1.16a2 2 0 001.022.547l2.387.477a6 6 0 003.86-.517l.673-.224a2 2 0 011.547 0l.673.224a6 6 0 003.86.517l2.387-.477a2 2 0 001.022-.547l1.16-1.16a2 2 0 000-2.828l-1.16-1.16z" }
+                        { title: "High Refresh", subtitle: "Smooth", icon: "M13 10V3L4 14h7v7l9-11h-7z" },
+                        { title: "Cloud Control", subtitle: "Remote", icon: "M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" },
+                        { title: "Auto Calibration", subtitle: "Smart", icon: "M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" }
                       ]
-                    else
+                    else # LED Module
                       [
-                        { title: "智能温控", subtitle: "AI Control", icon: "M13 10V3L4 14h7v7l9-11h-7z" },
-                        { title: "低能耗", subtitle: "Eco Friendly", icon: "M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" },
-                        { title: "耐用性", subtitle: "Industrial", icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" }
+                        { title: "High Brightness", subtitle: "Outdoor Ready", icon: "M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" },
+                        { title: "Energy Saving", subtitle: "Eco Friendly", icon: "M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" },
+                        { title: "Long Lifespan", subtitle: "Durable", icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" }
                       ]
                     end
         %>
@@ -95,58 +95,52 @@
         
         
         <p class="text-slate-500 text-lg leading-relaxed font-medium max-w-xl">
-          <% if @sku.category.category_kind == 'c' %>
-            SINOWER 优质不锈钢制品专为高强度商业厨房设计。采用高等级不锈钢材料，结合精湛的焊接工艺与人性化设计，为您的餐饮空间提供持久耐用、卫生安全的专业解决方案。
+          <% if @sku.category.category_kind == 'a' %>
+            Intek's professional video processing solutions for LED displays provide high-quality visual performance and reliable operation for any screen size.
           <% elsif @sku.category.category_kind == 'b' %>
-            SINOWER 商业烹饪设备专为追求极致火力的专业厨房打造。结合高效的热能系统与精准的操控体验，确保每一份菜品都能达到完美的烹饪效果。
+            Intek's advanced control systems ensure seamless management and optimal performance of your LED display network.
           <% else %>
-            SINOWER 致力于重新定义商业制冷标准。该型号结合了行业领先的高效压缩系统与多维气流管理，为您的食材提供无懈可击的保鲜环境。
+            Intek's high-quality LED modules are designed for superior visual impact and long-lasting durability in various environments.
           <% end %>
         </p>
       </div>
 
       <!-- 技术参数矩阵 -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-        <% if @sku.category.category_kind == 'a' %>
+        <% if @sku.skuable.is_a?(ASkuDetail) %>
           <% [
-            { label: "净容积", value: @sku.skuable.net_capacity, sub: "Net Capacity" },
-            { label: "温度范围", value: @sku.skuable.temp_range, sub: "Temp Range", highlight: true },
-            { label: "外形尺寸", value: @sku.skuable.unit_dimensions, sub: "Unit Dimensions" },
-            { label: "电压频率", value: @sku.skuable.voltage_frequency, sub: "Power Supply" }
-          ].each do |spec| %>
+            { label: "Model", value: @sku.skuable.model, sub: "Model" },
+            { label: "Pixel Pitch", value: @sku.skuable.pixel_pitch, sub: "Pixel Pitch" },
+            { label: "Module Size", value: @sku.skuable.module_size, sub: "Module Size" },
+            { label: "Scan Method", value: @sku.skuable.scan_method, sub: "Scan Method" },
+            { label: "Cabinet Size", value: @sku.skuable.cabinet_size, sub: "Cabinet Size" },
+            { label: "Cabinet Weight", value: @sku.skuable.cabinet_weight, sub: "Cabinet Weight" },
+            { label: "Brightness", value: @sku.skuable.brightness, sub: "Brightness" }
+          ].select { |s| s[:value].present? && s[:value] != 'N/A' }.each do |spec| %>
             <div class="group">
               <div class="flex flex-col border-l-2 border-slate-100 pl-6 group-hover:border-blue-600 transition-all duration-300">
                 <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1"><%= spec[:sub] %></span>
-                <span class="text-xs font-bold text-slate-500 mb-1"><%= spec[:label] %></span>
-                <span class="text-xl font-black <%= spec[:highlight] ? 'text-blue-600' : 'text-slate-900' %> tracking-tight"><%= spec[:value] %></span>
-              </div>
-            </div>
-          <% end %>
-        <% elsif @sku.category.category_kind == 'c' %>
-          <% [
-            { label: "外形尺寸", value: @sku.skuable.unit_dimensions, sub: "Unit Dimensions" },
-            { label: "产品尺寸", value: @sku.skuable.product_dimensions, sub: "Product Dimensions" },
-            { label: "水槽尺寸", value: @sku.skuable.sink_bowl_dimensions, sub: "Bowl Dimensions" },
-            { label: "水槽深度", value: @sku.skuable.sink_depth, sub: "Sink Depth" },
-            { label: "支脚加固", value: @sku.skuable.leg_bracing, sub: "Leg Bracing" },
-            { label: "龙头/落水", value: @sku.skuable.faucet_and_drain, sub: "Faucet & Drain" }
-          ].select { |s| s[:value].present? }.each do |spec| %>
-            <div class="group">
-              <div class="flex flex-col border-l-2 border-slate-100 pl-6 group-hover:border-blue-600 transition-all duration-300">
-                <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1"><%= spec[:sub] %></span>
-                <span class="text-xs font-bold text-slate-500 mb-1"><%= spec[:label] %></span>
                 <span class="text-xl font-black text-slate-900 tracking-tight"><%= spec[:value] %></span>
               </div>
             </div>
           <% end %>
         <% else %>
-          <div class="group">
-            <div class="flex flex-col border-l-2 border-slate-100 pl-6 group-hover:border-blue-600 transition-all duration-300">
-              <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">UNIT DIMENSIONS</span>
-              <span class="text-xs font-bold text-slate-500 mb-1">外形尺寸</span>
-              <span class="text-xl font-black text-slate-900 tracking-tight"><%= @sku.skuable.unit_dimensions %></span>
+          <% if @sku.skuable.respond_to?(:model) && @sku.skuable.model.present? %>
+            <div class="group">
+              <div class="flex flex-col border-l-2 border-slate-100 pl-6 group-hover:border-blue-600 transition-all duration-300">
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">MODEL</span>
+                <span class="text-xl font-black text-slate-900 tracking-tight"><%= @sku.skuable.model %></span>
+              </div>
             </div>
-          </div>
+          <% end %>
+          <% if @sku.skuable.respond_to?(:unit_dimensions) && @sku.skuable.unit_dimensions.present? %>
+            <div class="group">
+              <div class="flex flex-col border-l-2 border-slate-100 pl-6 group-hover:border-blue-600 transition-all duration-300">
+                <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">UNIT DIMENSIONS</span>
+                <span class="text-xl font-black text-slate-900 tracking-tight"><%= @sku.skuable.unit_dimensions %></span>
+              </div>
+            </div>
+          <% end %>
         <% end %>
       </div>
 
@@ -154,23 +148,23 @@
       <div class="mt-auto space-y-4">
         <div class="flex flex-col sm:flex-row gap-4">
           <%= link_to contact_path, class: "flex-1 inline-flex justify-center items-center px-10 py-5 bg-blue-600 hover:bg-blue-700 text-white rounded-[1.5rem] font-black text-sm tracking-widest uppercase transition-all duration-300 shadow-2xl shadow-blue-500/30 group" do %>
-            <span>获取专业报价</span>
+            <span>Get Professional Quote</span>
             <svg class="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
           <% end %>
           
           <% if @sku.manual.attached? %>
             <%= link_to rails_blob_path(@sku.manual, disposition: "attachment"), 
                         class: "inline-flex justify-center items-center px-10 py-5 bg-slate-900 hover:bg-black text-white rounded-[1.5rem] font-black text-sm tracking-widest uppercase transition-all duration-300" do %>
-              下载技术手册
+              Download Datasheet
             <% end %>
           <% else %>
             <div class="inline-flex justify-center items-center px-10 py-5 bg-slate-200 text-slate-400 rounded-[1.5rem] font-black text-sm tracking-widest uppercase cursor-not-allowed">
-              手册准备中
+              Pending Datasheet
             </div>
           <% end %>
         </div>
         <p class="text-[9px] text-slate-400 text-center sm:text-left font-bold uppercase tracking-tighter">
-          * 最终规格可能因定制要求而异，请联系销售获取最新数据
+          * Final specifications may vary based on custom requirements, please contact sales for latest data
         </p>
       </div>
     </div>
@@ -192,7 +186,7 @@
           <% elsif @sku.category.category_kind == 'c' %>
             <%= @sku.skuable.standard_features if @sku.skuable.standard_features.present? %>
           <% else %>
-            SINOWER 致力于提供卓越的产品性能与可靠性。
+            Intek is committed to providing superior product performance and reliability.
           <% end %>
         </div>
       </div>
@@ -205,31 +199,25 @@
         
         <h3 class="text-xl font-black mb-6 tracking-tight relative z-10">需要更多信息？</h3>
         <p class="text-slate-400 text-sm mb-8 leading-relaxed relative z-10">
-          <% if @sku.category.category_kind == 'c' %>
-            我们的技术专家团队随时准备为您提供量身定制的产品咨询服务，帮助您优化运营效率。
-          <% elsif @sku.category.category_kind == 'b' %>
-            我们的技术专家团队随时准备为您提供量身定制的烹饪设备咨询服务，帮助您优化厨房流程。
-          <% else %>
-            我们的技术专家团队随时准备为您提供量身定制的冷链咨询服务，帮助您优化运营效率。
-          <% end %>
+          Our technical expert team is ready to provide tailored LED display solutions to help you achieve the best visual results.
         </p>
         
         <ul class="space-y-4 relative z-10 mb-8">
           <li class="flex items-center text-xs font-bold text-blue-400">
             <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            24/7 技术支持
+            24/7 Technical Support
           </li>
           <li class="flex items-center text-xs font-bold text-blue-400">
             <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            全球保修覆盖
+            Global Warranty Coverage
           </li>
           <li class="flex items-center text-xs font-bold text-blue-400">
             <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            原厂备件供应
+            Original Spare Parts Supply
           </li>
         </ul>
         
-        <%= link_to "立即联系", contact_path, class: "inline-block w-full text-center py-4 bg-white text-slate-900 rounded-xl font-black text-xs tracking-widest uppercase hover:bg-blue-50 transition-colors relative z-10" %>
+        <%= link_to "Contact Now", contact_path, class: "inline-block w-full text-center py-4 bg-white text-slate-900 rounded-xl font-black text-xs tracking-widest uppercase hover:bg-blue-50 transition-colors relative z-10" %>
       </div>
     </div>
   </div>

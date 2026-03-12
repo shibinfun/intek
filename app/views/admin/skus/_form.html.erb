@@ -73,23 +73,35 @@
         <% when 'ASkuDetail' %>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div class="md:col-span-2">
-              <h3 class="text-lg font-bold text-slate-800 border-b pb-2 mb-4">制冷参数 (ASkuDetail)</h3>
+              <h3 class="text-lg font-bold text-slate-800 border-b pb-2 mb-4">LED 显示屏参数 (ASkuDetail)</h3>
             </div>
             <div>
-              <%= sf.label :net_capacity, "净容积", class: "block text-sm font-medium text-slate-700 mb-2" %>
-              <%= sf.text_field :net_capacity, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" %>
+              <%= sf.label :model, "产品型号 (Model)", class: "block text-sm font-medium text-slate-700 mb-2" %>
+              <%= sf.text_field :model, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" %>
             </div>
             <div>
-              <%= sf.label :unit_dimensions, "外形尺寸", class: "block text-sm font-medium text-slate-700 mb-2" %>
-              <%= sf.text_field :unit_dimensions, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" %>
+              <%= sf.label :pixel_pitch, "像素间距 (Pixel Pitch)", class: "block text-sm font-medium text-slate-700 mb-2" %>
+              <%= sf.text_field :pixel_pitch, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" %>
             </div>
             <div>
-              <%= sf.label :temp_range, "温度范围", class: "block text-sm font-medium text-slate-700 mb-2" %>
-              <%= sf.text_field :temp_range, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" %>
+              <%= sf.label :module_size, "模组尺寸 (Module Size)", class: "block text-sm font-medium text-slate-700 mb-2" %>
+              <%= sf.text_field :module_size, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" %>
             </div>
             <div>
-              <%= sf.label :voltage_frequency, "电压频率", class: "block text-sm font-medium text-slate-700 mb-2" %>
-              <%= sf.text_field :voltage_frequency, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" %>
+              <%= sf.label :scan_method, "扫描方式 (Scan Method)", class: "block text-sm font-medium text-slate-700 mb-2" %>
+              <%= sf.text_field :scan_method, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" %>
+            </div>
+            <div>
+              <%= sf.label :cabinet_size, "箱体尺寸 (Cabinet Size)", class: "block text-sm font-medium text-slate-700 mb-2" %>
+              <%= sf.text_field :cabinet_size, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" %>
+            </div>
+            <div>
+              <%= sf.label :cabinet_weight, "箱体重量 (Cabinet Weight)", class: "block text-sm font-medium text-slate-700 mb-2" %>
+              <%= sf.text_field :cabinet_weight, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" %>
+            </div>
+            <div>
+              <%= sf.label :brightness, "亮度 (Brightness)", class: "block text-sm font-medium text-slate-700 mb-2" %>
+              <%= sf.text_field :brightness, class: "w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" %>
             </div>
             <div class="md:col-span-2">
               <%= sf.label :standard_features, "标准特性", class: "block text-sm font-medium text-slate-700 mb-2" %>

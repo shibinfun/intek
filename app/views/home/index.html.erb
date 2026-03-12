@@ -1,4 +1,44 @@
-<!-- Hero Section with Tech Dark Theme -->
+<!-- Hero Section with LED Display Theme -->
+<style>
+  @keyframes gradient-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-flow 6s ease infinite;
+  }
+  @keyframes float-particle {
+    0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+    50% { transform: translateY(-20px) translateX(10px); opacity: 0.7; }
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float-particle 4s ease-in-out infinite;
+  }
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.2); }
+    50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.4); }
+  }
+  .glow-effect:hover {
+    animation: glow-pulse 2s infinite;
+  }
+  .count-up {
+    visibility: hidden;
+  }
+  .count-up.visible {
+    visibility: visible;
+    animation: fadeInUp 0.8s ease-out;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
 <div class="relative bg-slate-900 overflow-hidden">
   <!-- Decorative background elements -->
   <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
@@ -6,94 +46,293 @@
     <div class="absolute top-[20%] -right-[10%] w-[30%] h-[50%] bg-purple-600/10 rounded-full blur-[100px]"></div>
   </div>
 
-    <div class="relative max-w-screen-xl mx-auto px-6 py-24 lg:py-32 flex flex-col items-center text-center">
-    <div class="inline-flex items-center px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-bold tracking-widest uppercase mb-8 backdrop-blur-sm animate-pulse">
-      <span class="w-2 h-2 bg-blue-400 rounded-full mr-3"></span>
-      GLOBAL MANUFACTURING EXPERTISE SINCE 2005
-    </div>
-    
-    <h1 class="text-5xl md:text-7xl font-black text-white tracking-tight mb-8 leading-[1.1]">
-      20年行业积淀<br/>
-      <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">助力美国冷链未来</span>
-    </h1>
-    
-    <p class="max-w-2xl text-slate-400 text-lg md:text-xl font-medium mb-12 leading-relaxed">
-      SINOWER USA 依托二十余年全球制造经验，深耕欧洲与中东市场。如今，我们落户佐治亚州，为全美餐饮行业提供工厂直供的高端商用设备与本土技术支持。
-    </p>
-    
-    <div class="flex flex-col sm:flex-row gap-4">
-      <%= link_to all_products_path, class: "px-10 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-sm tracking-widest uppercase transition-all shadow-2xl shadow-blue-600/20 group flex items-center" do %>
-        探索全线产品
-        <svg class="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-      <% end %>
-      <%= link_to contact_path, class: "px-10 py-4 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 rounded-2xl font-black text-sm tracking-widest uppercase transition-all" do %>
-        联系我们
-      <% end %>
-    </div>
-
-    <!-- Stats Preview -->
-    <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-16">
-      <div>
-        <div class="text-3xl font-black text-white mb-1">500+</div>
-        <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">服务客户</div>
+  <div class="relative max-w-screen-xl mx-auto px-6 py-24 lg:py-32 flex flex-col items-center text-center">
+    <div class="flex flex-col lg:flex-row items-center gap-12">
+      <div class="lg:w-1/2 text-center lg:text-left">
+        <div class="inline-flex items-center px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-bold tracking-widest uppercase mb-8 backdrop-blur-sm animate-pulse">
+          <span class="w-2 h-2 bg-blue-400 rounded-full mr-3"></span>
+          Rich Experiences: 12yrs Professional LED display solutions manufacturer
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-black text-white tracking-tight mb-8 leading-[1.1]">
+          Indoor & Outdoor LED Solutions<br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300 uppercase">Premium Quality</span>
+        </h1>
+        
+        <p class="max-w-2xl text-slate-400 text-lg md:text-xl font-medium mb-12 leading-relaxed">
+          Professional visual technologies for mission-critical applications. High reliability LED displays with integrated software systems.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <%= link_to all_products_path, class: "px-10 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-sm tracking-widest uppercase transition-all shadow-2xl shadow-blue-600/20 group flex items-center justify-center" do %>
+            View Our Products
+            <svg class="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+          <% end %>
+        </div>
       </div>
-      <div>
-        <div class="text-3xl font-black text-white mb-1">120+</div>
-        <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">专利技术</div>
-      </div>
-      <div>
-        <div class="text-3xl font-black text-white mb-1">24/7</div>
-        <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">技术支持</div>
-      </div>
-      <div>
-        <div class="text-3xl font-black text-white mb-1">A++</div>
-        <div class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">能效等级</div>
+      
+      <div class="lg:w-1/2 relative">
+        <div class="relative z-10 rounded-[3rem] overflow-hidden border-8 border-white/5 shadow-2xl transform hover:scale-[1.02] transition-transform duration-700">
+          <%= image_tag "pic4.png", class: "w-full h-auto object-cover" %>
+        </div>
+        <div class="absolute -bottom-6 -right-6 w-full h-full bg-blue-600/20 rounded-[3rem] -z-10 blur-2xl"></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Features Section -->
-<div class="bg-white py-24">
-  <div class="max-w-screen-xl mx-auto px-6">
+<!-- Solutions Landscape -->
+<div class="bg-white py-24 relative overflow-hidden">
+  <!-- Dynamic background particles -->
+  <div class="absolute top-0 left-0 w-full h-full pointer-events-none opacity-20">
+    <div class="particle bg-blue-400 w-2 h-2 top-1/4 left-1/4" style="animation-delay: 0s;"></div>
+    <div class="particle bg-blue-600 w-3 h-3 top-1/3 right-1/4" style="animation-delay: 1s;"></div>
+    <div class="particle bg-cyan-400 w-2 h-2 bottom-1/4 left-1/3" style="animation-delay: 2s;"></div>
+    <div class="particle bg-indigo-400 w-4 h-4 bottom-1/3 right-1/3" style="animation-delay: 0.5s;"></div>
+  </div>
+
+  <div class="max-w-screen-xl mx-auto px-6 relative z-10">
     <div class="text-center mb-16">
-      <h2 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight mb-4">核心科技优势</h2>
-      <div class="h-1.5 w-20 bg-blue-600 mx-auto rounded-full"></div>
+      <h2 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mb-4 uppercase">
+        <span class="inline-block hover:text-blue-600 transition-colors duration-300">Professional</span> & 
+        <span class="inline-block hover:text-blue-600 transition-colors duration-300">Commercial</span>
+      </h2>
+      <div class="h-1.5 w-24 bg-gradient-to-r from-blue-600 to-cyan-500 mx-auto rounded-full mb-8 animate-pulse"></div>
+      <p class="max-w-4xl mx-auto text-slate-500 text-lg font-medium leading-relaxed">
+        Offering visual technologies to the mission-critical applications. Our <span class="text-blue-600 font-bold">Professional LED solutions</span> portfolio not only offers high reliability LED display but also incorporates software systems to bring together of different sources into one panel while ensuring optimum security.
+      </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <!-- Feature 1 -->
-      <div class="group p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 hover:bg-white hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500">
-        <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-8 shadow-xl shadow-blue-600/20 group-hover:-translate-y-2 transition-transform duration-500">
-          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H5a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <!-- Commercial Display -->
+      <div class="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 hover:shadow-[0_20px_50px_rgba(59,130,246,0.15)] hover:-translate-y-2 transition-all duration-500 group relative overflow-hidden glow-effect">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-cyan-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        <div class="mb-6 inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
         </div>
-        <h3 class="text-xl font-black text-slate-900 mb-4 tracking-tight">工厂直供价值</h3>
-        <p class="text-slate-500 font-medium leading-relaxed">
-          纵向一体化的制造体系，消减中间环节。我们从工厂直接发货至佐治亚仓库，为您提供极具竞争力的价格优势与卓越品质。
+        <h3 class="text-2xl font-black text-slate-900 mb-6 uppercase tracking-tight group-hover:text-blue-600 transition-colors">Commercial Display</h3>
+        <p class="text-slate-600 leading-relaxed text-sm">
+          Integration of project planning, control systems, product design, and construction provide a comprehensive one-stop customized visual solution for high-end chain stores, urban complexes, outdoor advertising, architectural decoration, etc.
         </p>
       </div>
 
-      <!-- Feature 2 -->
-      <div class="group p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 hover:bg-white hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500">
-        <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-8 shadow-xl shadow-blue-600/20 group-hover:-translate-y-2 transition-transform duration-500">
-          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01m-.01 4h.01"></path></svg>
+      <!-- Education & Conference -->
+      <div class="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 hover:shadow-[0_20px_50px_rgba(59,130,246,0.15)] hover:-translate-y-2 transition-all duration-500 group relative overflow-hidden glow-effect">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-cyan-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        <div class="mb-6 inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
         </div>
-        <h3 class="text-xl font-black text-slate-900 mb-4 tracking-tight">全美库存保障</h3>
-        <p class="text-slate-500 font-medium leading-relaxed">
-          在全美建立分分销网络，佐治亚中心常备现货。配合未来三年的九大分支机构计划，确保快速履行与稳定的设备供应。
+        <h3 class="text-2xl font-black text-slate-900 mb-6 uppercase tracking-tight group-hover:text-blue-600 transition-colors">Education & Conference</h3>
+        <p class="text-slate-600 leading-relaxed text-sm">
+          Solving major drawbacks of traditional displays: unclear viewing, inability to connect, inconvenient writing, and no remote control. We enhance the efficiency and effectiveness of your meetings.
         </p>
       </div>
 
-      <!-- Feature 3 -->
-      <div class="group p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 hover:bg-white hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500">
-        <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-8 shadow-xl shadow-blue-600/20 group-hover:-translate-y-2 transition-transform duration-500">
-          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+      <!-- Rental & Staging -->
+      <div class="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 hover:shadow-[0_20px_50px_rgba(59,130,246,0.15)] hover:-translate-y-2 transition-all duration-500 group relative overflow-hidden glow-effect">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-cyan-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+        <div class="mb-6 inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
         </div>
-        <h3 class="text-xl font-black text-slate-900 mb-4 tracking-tight">本土专业支持</h3>
-        <p class="text-slate-500 font-medium leading-relaxed">
-          由工厂直接派驻的技术团队常驻美国，提供深度保修服务与技术培训，让每一位经销商和用户都能获得 24/7 的安心保障。
+        <h3 class="text-2xl font-black text-slate-900 mb-6 uppercase tracking-tight group-hover:text-blue-600 transition-colors">Rental & Staging</h3>
+        <p class="text-slate-600 leading-relaxed text-sm">
+          Dazzle your audience with a vibrant and impactful visual performance. Best-in-class rental & staging LED displays for exquisite live events, conferences, exhibitions, and houses of worship.
         </p>
       </div>
     </div>
   </div>
 </div>
+
+<!-- High-Tech Manufacturing Section -->
+<div class="bg-slate-50 py-24 overflow-hidden">
+  <div class="max-w-screen-xl mx-auto px-6">
+    <div class="flex flex-col lg:flex-row items-center gap-16">
+      <div class="lg:w-1/2 order-2 lg:order-1">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="space-y-4">
+            <div class="rounded-3xl overflow-hidden shadow-lg transform hover:scale-105 transition-transform duration-500">
+              <%= image_tag "pic1.png", class: "w-full h-64 object-cover" %>
+            </div>
+            <div class="rounded-3xl overflow-hidden shadow-lg transform hover:scale-105 transition-transform duration-500">
+              <%= image_tag "pic2.png", class: "w-full h-48 object-cover" %>
+            </div>
+          </div>
+          <div class="pt-8 space-y-4">
+            <div class="rounded-3xl overflow-hidden shadow-lg transform hover:scale-105 transition-transform duration-500">
+              <%= image_tag "pic3.png", class: "w-full h-80 object-cover" %>
+            </div>
+            <div class="bg-blue-600 rounded-3xl p-8 text-white shadow-lg flex flex-col justify-center transform hover:rotate-3 transition-transform duration-500">
+              <div class="text-4xl font-black mb-2 count-up" data-target="12000">0</div>
+              <div class="text-xs font-bold uppercase tracking-widest opacity-80">㎡+ Modern Factory</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="lg:w-1/2 order-1 lg:order-2">
+        <h2 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mb-6 uppercase leading-tight">High-Tech<br/><span class="text-blue-600">Manufacturing</span></h2>
+        <div class="h-1.5 w-24 bg-blue-600 mb-8 rounded-full"></div>
+        <p class="text-slate-600 text-lg font-medium leading-relaxed mb-8">
+          Our 12,000㎡ factory is equipped with the latest SMT production lines and complete quality monitoring equipment. Every LED module undergoes rigorous aging tests to ensure 100% reliability before reaching our customers.
+        </p>
+        <ul class="space-y-4">
+          <% ["Advanced SMT Lines", "Automated Optical Inspection", "Climate Controlled Assembly", "24/7 Aging Test Process"].each do |feature| %>
+            <li class="flex items-center text-slate-700 font-bold">
+              <svg class="w-6 h-6 text-blue-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+              <%= feature %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Installations & Products Grid
+<div class="bg-slate-900 py-24 text-white">
+  <div class="max-w-screen-xl mx-auto px-6 text-center">
+    <h2 class="text-4xl font-black mb-16 uppercase tracking-widest">Our Installations</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <% [
+        "Fine Pixel video Wall", "Indoor Wall Mount", "Outdoor Video Wall", "Transparent LED",
+        "Events Video Wall", "Vehicle Display", "Curve Display", "Interactive Display"
+      ].each do |item| %>
+        <div class="px-6 py-4 border border-white/10 rounded-xl bg-white/5 hover:bg-blue-600 hover:scale-105 transition-all duration-300 text-sm font-bold tracking-tight cursor-default">
+          <%= item %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+ -->
+
+
+
+
+<!-- Technology Features -->
+<div class="relative py-24 text-white overflow-hidden">
+  <!-- Gradient Flow Background -->
+  <div class="absolute inset-0 bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-800 animate-gradient"></div>
+  
+  <!-- Subtle Overlay Pattern -->
+  <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+  <div class="max-w-screen-xl mx-auto px-6 relative z-10">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-8 text-center uppercase tracking-widest font-black text-[10px] md:text-xs">
+      <% [
+        ["Advance Technology", "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.040L3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622l-0.382-3.072z"],
+        ["Cloud Based", "M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"],
+        ["Durable Resistance", "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"],
+        ["User Friendly", "M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"],
+        ["On site service", "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z"],
+        ["Reasonable Value", "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M12 16V15m0 1v-8"],
+        ["24 Hours Service", "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"],
+        ["Professional Support", "M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M5.636 5.636l3.536 3.536m0 5.656l-3.536 3.536M9.172 9.172a4 4 0 115.656 5.656 4 4 0 01-5.656-5.656z"]
+      ].each do |text, svg_path| %>
+        <div class="group cursor-default flex flex-col items-center">
+          <div class="mb-4 w-12 h-12 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-white group-hover:text-blue-600 transition-all duration-300 group-hover:scale-110 group-hover:rotate-12">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<%= svg_path %>"></path></svg>
+          </div>
+          <span class="opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300"><%= text %></span>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<!-- After-Saleservices
+<div class="bg-white py-24">
+  <div class="max-w-screen-xl mx-auto px-6 text-center">
+    <h2 class="text-4xl font-black text-slate-900 mb-16 uppercase tracking-widest">After-Sales Services</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <% [
+        ["Consultation Services", "Providing expert advice and strategies tailored to client needs."],
+        ["Data Analytics", "Analyzing data to provide insights that help improve business decisions and strategies."],
+        ["Advertising Solutions", "Creating and managing effective advertising campaigns across various media."],
+        ["Installation Services", "Setting up equipment or systems, ensuring everything is operational and efficient."],
+        ["Maintenance & Support", "Offering ongoing support and repair services to ensure systems run smoothly."],
+        ["Training Services", "Training to improve the technical ability and professionalism of our partners."]
+      ].each do |title, desc| %>
+        <div class="p-10 bg-slate-50 rounded-[2rem] border border-slate-100 hover:bg-blue-600 hover:text-white transition-all duration-500 group text-left">
+          <div class="text-blue-600 font-black mb-4 uppercase group-hover:text-white transition-colors"><%= title %></div>
+          <p class="text-slate-500 text-sm group-hover:text-blue-50 transition-colors"><%= desc %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+   -->
+
+</div>
+
+<!-- Management Team
+<div class="bg-white py-24">
+  <div class="max-w-screen-xl mx-auto px-6 text-center">
+    <h2 class="text-4xl font-black text-slate-900 mb-16 uppercase tracking-widest">Our Management Team</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8">
+      <div class="flex flex-col items-center">
+        <div class="w-24 h-24 bg-slate-200 rounded-full mb-4"></div>
+        <div class="font-black text-slate-900">LOGANATHAN</div>
+        <div class="text-xs text-blue-600 font-bold">CEO</div>
+      </div>
+      <div class="flex flex-col items-center">
+        <div class="w-24 h-24 bg-slate-200 rounded-full mb-4"></div>
+        <div class="font-black text-slate-900">RAMESH</div>
+        <div class="text-xs text-blue-600 font-bold">Director</div>
+      </div>
+      <div class="flex flex-col items-center">
+        <div class="w-24 h-24 bg-slate-200 rounded-full mb-4"></div>
+        <div class="font-black text-slate-900">NAGARAJ</div>
+        <div class="text-xs text-blue-600 font-bold">Accountant</div>
+      </div>
+      <div class="flex flex-col items-center">
+        <div class="w-24 h-24 bg-slate-200 rounded-full mb-4"></div>
+        <div class="font-black text-slate-900">MATHIVANAN</div>
+        <div class="text-xs text-blue-600 font-bold">Finance Manager</div>
+      </div>
+      <div class="flex flex-col items-center">
+        <div class="w-24 h-24 bg-slate-200 rounded-full mb-4"></div>
+        <div class="font-black text-slate-900">BHARATHI PRIYAN</div>
+        <div class="text-xs text-blue-600 font-bold">CFO</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const counters = document.querySelectorAll('.count-up');
+    const observerOptions = {
+      threshold: 0.5
+    };
+
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = entry.target;
+          const countTo = parseInt(target.getAttribute('data-target'));
+          let currentCount = 0;
+          const duration = 2000; // 2 seconds
+          const stepTime = 20;
+          const increment = countTo / (duration / stepTime);
+          
+          target.classList.add('visible');
+          
+          const timer = setInterval(() => {
+            currentCount += increment;
+            if (currentCount >= countTo) {
+              target.innerText = countTo.toLocaleString();
+              clearInterval(timer);
+            } else {
+              target.innerText = Math.floor(currentCount).toLocaleString();
+            }
+          }, stepTime);
+          
+          observer.unobserve(target);
+        }
+      });
+    }, observerOptions);
+
+    counters.forEach(counter => counterObserver.observe(counter));
+  });
+</script>

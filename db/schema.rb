@@ -10,16 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_03_10_041101) do
+ActiveRecord::Schema[8.0].define(version: 2026_03_11_063818) do
   create_table "a_sku_details", force: :cascade do |t|
-    t.string "net_capacity"
-    t.string "unit_dimensions"
-    t.string "packaging_dimensions"
-    t.string "voltage_frequency"
-    t.string "temp_range"
     t.text "standard_features"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "model"
+    t.string "pixel_pitch"
+    t.string "module_size"
+    t.string "scan_method"
+    t.string "cabinet_size"
+    t.string "cabinet_weight"
+    t.string "brightness"
   end
 
   create_table "action_text_rich_texts", force: :cascade do |t|

@@ -75,7 +75,8 @@ class Admin::SkusController < Admin::BaseController
     params.require(:sku).permit(
       :name, :category_id, :price, :stock, :status, :visible, :image, :manual, :skuable_type,
       skuable_attributes: [
-        :id, :net_capacity, :unit_dimensions, :packaging_dimensions,
+        :id, :model, :pixel_pitch, :module_size, :scan_method, :cabinet_size, :cabinet_weight, :brightness,
+        :net_capacity, :unit_dimensions, :packaging_dimensions,
         :voltage_frequency, :temp_range, :standard_features,
         :burners_and_control_method, :gas_type, :intake_tube_pressure,
         :per_btu, :total_btu, :regulator, :work_area,

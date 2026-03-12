@@ -37,13 +37,19 @@
             <td class="px-6 py-4 text-sm text-slate-600">
               <% case sku.category.category_kind %>
               <% when 'a' %>
-                <span class="block">容积: <%= sku.skuable.net_capacity %></span>
-                <span class="block text-xs">温度: <%= sku.skuable.temp_range %></span>
+                <% if sku.skuable.respond_to?(:pixel_pitch) %>
+                  <span class="block text-xs">间距: <%= sku.skuable.pixel_pitch %></span>
+                  <span class="block text-xs">亮度: <%= sku.skuable.brightness %></span>
+                <% end %>
               <% when 'b' %>
-                <span class="block">尺寸: <%= sku.skuable.unit_dimensions %></span>
+                <% if sku.skuable.respond_to?(:unit_dimensions) %>
+                  <span class="block">尺寸: <%= sku.skuable.unit_dimensions %></span>
+                <% end %>
               <% when 'c' %>
-                <span class="block">燃气: <%= sku.skuable.gas_type %></span>
-                <span class="block text-xs">热值: <%= sku.skuable.total_btu %></span>
+                <% if sku.skuable.respond_to?(:gas_type) %>
+                  <span class="block">燃气: <%= sku.skuable.gas_type %></span>
+                  <span class="block text-xs">热值: <%= sku.skuable.total_btu %></span>
+                <% end %>
               <% end %>
             </td>
             <td class="px-6 py-4 text-sm">
